@@ -87,7 +87,7 @@ upgrade_app() {
         update_docker_version thumbnail_server arm64 thumbnail-server "$thumbnail_remote_version"
 
         git commit -a -m "Upgrade $app_name to $app_version"
-        git push gitea auto_update:auto_update
+        git push origin auto_update:auto_update
     ) 2>&1 | tee "${app_name}_build_temp.log"
     return "${PIPESTATUS[0]}"
 }
